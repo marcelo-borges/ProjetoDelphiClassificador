@@ -20,7 +20,7 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uPrincipal"/>
         <TopLine Value="40"/>
-        <CursorPos X="103" Y="59"/>
+        <CursorPos X="113" Y="44"/>
         <UsageCount Value="23"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -60,7 +60,8 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="uStringUtils"/>
         <EditorIndex Value="4"/>
-        <CursorPos X="82" Y="13"/>
+        <TopLine Value="33"/>
+        <CursorPos Y="59"/>
         <UsageCount Value="23"/>
         <Loaded Value="True"/>
       </Unit>
@@ -78,7 +79,6 @@
         <Filename Value="services\umatchservice.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="uMatchService"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="6"/>
         <TopLine Value="58"/>
         <CursorPos X="78" Y="85"/>
@@ -89,9 +89,9 @@
         <Filename Value="services\uestatisticaservice.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="uEstatisticaService"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="7"/>
-        <TopLine Value="56"/>
-        <CursorPos X="88" Y="74"/>
+        <CursorPos X="60" Y="28"/>
         <UsageCount Value="23"/>
         <Loaded Value="True"/>
       </Unit>
@@ -104,7 +104,7 @@
         <UsageCount Value="10"/>
       </Unit>
     </Units>
-    <JumpHistory HistoryIndex="28">
+    <JumpHistory HistoryIndex="29">
       <Position>
         <Filename Value="services\uibgeservice.pas"/>
         <Caret Line="103" TopLine="88"/>
@@ -220,6 +220,10 @@
       <Position>
         <Filename Value="services\umatchservice.pas"/>
         <Caret Line="104" Column="24" TopLine="87"/>
+      </Position>
+      <Position>
+        <Filename Value="services\uestatisticaservice.pas"/>
+        <Caret Line="34" Column="78" TopLine="6"/>
       </Position>
     </JumpHistory>
     <RunParams>

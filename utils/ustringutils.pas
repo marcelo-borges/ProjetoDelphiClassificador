@@ -12,6 +12,7 @@ type
   public
     class function RemoverAcentos(const ATexto: string): string;
     class function NormalizarTexto(const ATexto: string): string;
+    class function NormalizarRegiao(const ATexto: string): string;
   end;
 
 implementation
@@ -53,6 +54,14 @@ begin
   Result := Trim(LowerCase(RemoverAcentos(ATexto)));
   while Pos('  ', Result) > 0 do
     Result := StringReplace(Result, '  ', ' ', [rfReplaceAll]);
+end;
+
+class function TStringUtils.NormalizarRegiao(const ATexto: string): string;
+begin
+  Result := Trim(LowerCase(ATexto));
+  Result := StringReplace(Result, '-', '-', [rfReplaceAll]);
+  Result := StringReplace(Result, '–', '-', [rfReplaceAll]);
+  Result := StringReplace(Result, '—', '-', [rfReplaceAll]);
 end;
 
 end.

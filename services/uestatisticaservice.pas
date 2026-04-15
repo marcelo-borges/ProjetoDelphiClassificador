@@ -5,7 +5,7 @@ unit uEstatisticaService;
 interface
 
 uses
-  Classes, SysUtils, fpjson, uMunicipio;
+  Classes, SysUtils, fpjson, uMunicipio, uStringUtils;
 
 type
   TEstatisticaService = class
@@ -21,11 +21,14 @@ function TEstatisticaService.CalcularEstatisticas(
 var
   I: Integer;
   Item: TResultadoMunicipio;
+  RegiaoNormalizada: string;
+
   SomaNorte, SomaNordeste, SomaCentroOeste, SomaSudeste, SomaSul: Int64;
   QtdNorte, QtdNordeste, QtdCentroOeste, QtdSudeste, QtdSul: Integer;
 begin
   Result := TEstatisticas.Create;
 
+  // Inicialização
   SomaNorte := 0;
   SomaNordeste := 0;
   SomaCentroOeste := 0;
@@ -39,6 +42,10 @@ begin
   QtdSul := 0;
 
   Result.TotalMunicipios := AResultados.Count;
+  Result.TotalOK := 0;
+  Result.TotalNaoEncontrado := 0;
+  Result.TotalErroAPI := 0;
+  Result.PopTotalOK := 0;
 
   for I := 0 to AResultados.Count - 1 do
   begin
@@ -50,36 +57,44 @@ begin
         Result.TotalOK := Result.TotalOK + 1;
         Result.PopTotalOK := Result.PopTotalOK + Item.PopulacaoInput;
 
-        if SameText(Item.Regiao, 'Norte') then
+        // 🔥 Normalização centralizada
+        RegiaoNormalizada := TStringUtils.NormalizarRegiao(Item.Regiao);
+
+        if RegiaoNormalizada = 'norte' then
         begin
           SomaNorte := SomaNorte + Item.PopulacaoInput;
-          Inc(QtdNorte);
-        end
-        else if SameText(Item.Regiao, 'Nordeste') then
-        begin
-          SomaNordeste := SomaNordeste + Item.PopulacaoInput;
           QtdNorte := QtdNorte + 1;
         end
-        else if SameText(Item.Regiao, 'Centro-Oeste') then
+        else if RegiaoNormalizada = 'nordeste' then
         begin
-          SomaCentroOeste := SomaCentroOeste + Item.PopulacaoInput;
+          SomaNordeste := SomaNordeste + Item.PopulacaoInput;
           QtdNordeste := QtdNordeste + 1;
         end
-        else if SameText(Item.Regiao, 'Sudeste') then
+        else if RegiaoNormalizada = 'centro-oeste' then
+        begin
+          SomaCentroOeste := SomaCentroOeste + Item.PopulacaoInput;
+          QtdCentroOeste := QtdCentroOeste + 1;
+        end
+        else if RegiaoNormalizada = 'sudeste' then
         begin
           SomaSudeste := SomaSudeste + Item.PopulacaoInput;
           QtdSudeste := QtdSudeste + 1;
         end
-        else if SameText(Item.Regiao, 'Sul') then
+        else if RegiaoNormalizada = 'sul' then
         begin
           SomaSul := SomaSul + Item.PopulacaoInput;
           QtdSul := QtdSul + 1;
         end;
       end;
 
-      srNaoEncontrado: Result.TotalNaoEncontrado := Result.TotalNaoEncontrado + 1;
-      srErroAPI: Result.TotalErroAPI := Result.TotalErroAPI + 1;
-      srAmbiguo: Result.TotalNaoEncontrado := Result.TotalNaoEncontrado + 1;
+      srNaoEncontrado:
+        Result.TotalNaoEncontrado := Result.TotalNaoEncontrado + 1;
+
+      srErroAPI:
+        Result.TotalErroAPI := Result.TotalErroAPI + 1;
+
+      srAmbiguo:
+        Result.TotalNaoEncontrado := Result.TotalNaoEncontrado + 1;
     end;
   end;
 
